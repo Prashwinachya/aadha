@@ -1,31 +1,64 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Sparkles, RefreshCw, Heart } from 'lucide-react';
+import { Flame, Sparkles, RefreshCw, Gift, Wind } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '../utils/audio';
 
+interface CandleState {
+  id: number;
+  cx: number;
+  cy: number;
+  isLit: boolean;
+}
+
+const INITIAL_CANDLES: CandleState[] = [
+  { id: 1, cx: 90, cy: 92, isLit: true },
+  { id: 2, cx: 120, cy: 88, isLit: true },
+  { id: 3, cx: 150, cy: 86, isLit: true },
+  { id: 4, cx: 180, cy: 88, isLit: true },
+  { id: 5, cx: 210, cy: 92, isLit: true }
+];
+
 const InteractiveCake: React.FC = () => {
-  const [candlesBlown, setCandlesBlown] = useState(false);
+  const [candles, setCandles] = useState<CandleState[]>(INITIAL_CANDLES);
   const [makeWish, setMakeWish] = useState('');
   const [submittedWish, setSubmittedWish] = useState(false);
+  const [revealedCoupon, setRevealedCoupon] = useState<number | null>(null);
 
-  const handleBlowCandles = () => {
+  const allCandlesBlown = candles.every(c => !c.isLit);
+
+  const extinguishCandle = (id: number) => {
     sounds.playBlowCandles();
-    setCandlesBlown(true);
+    setCandles(prev =>
+      prev.map(c => (c.id === id ? { ...c, isLit: false } : c))
+    );
 
-    // Explosive celebratory confetti fireworks
+    const remainingLit = candles.filter(c => c.id !== id && c.isLit);
+    if (remainingLit.length === 0) {
+      triggerCakeCelebration();
+    }
+  };
+
+  const blowAllCandles = () => {
+    sounds.playBlowCandles();
+    setCandles(prev => prev.map(c => ({ ...c, isLit: false })));
+    triggerCakeCelebration();
+  };
+
+  const triggerCakeCelebration = () => {
     confetti({
-      particleCount: 150,
-      spread: 100,
+      particleCount: 160,
+      spread: 90,
       origin: { y: 0.6 },
-      colors: ['#F59E0B', '#38BDF8', '#EC4899', '#10B981']
+      colors: ['#F59E0B', '#E11D48', '#FCD34D', '#FFFFFF', '#FB7185']
     });
   };
 
   const handleRelight = () => {
     sounds.playClick();
-    setCandlesBlown(false);
+    setCandles(INITIAL_CANDLES);
     setSubmittedWish(false);
+    setRevealedCoupon(null);
   };
 
   const handleWishSubmit = (e: React.FormEvent) => {
@@ -36,153 +69,224 @@ const InteractiveCake: React.FC = () => {
   };
 
   return (
-    <section id="cake" className="relative z-10 py-12 px-4 max-w-3xl mx-auto text-center">
-      <div className="glass-panel p-8 sm:p-12 rounded-3xl border border-amber-500/30 shadow-[0_20px_50px_rgba(245,158,11,0.15)] relative overflow-hidden">
-        {/* Section Header */}
-        <div className="mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/10 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-2">
+    <section id="cake" className="relative z-10 py-16 px-4 max-w-4xl mx-auto text-center content-auto">
+      <div className="glass-panel-gold p-7 sm:p-12 rounded-3xl border border-amber-500/35 shadow-[0_25px_60px_rgba(245,158,11,0.2)] relative overflow-hidden">
+        <div className="absolute inset-0 shimmer-effect pointer-events-none opacity-20" />
+
+        {/* Header */}
+        <div className="mb-7">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-medium tracking-wide mb-3">
             <Flame className="w-3.5 h-3.5 text-amber-400" />
-            <span>INTERACTIVE CAKE CEREMONY</span>
+            <span>Birthday Tradition</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-heading">
-            BLOW THE <span className="text-gradient-gold">CANDLES! 🎂</span>
+          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-heading">
+            BLOW OUT THE <span className="text-gradient-cinematic font-cinzel">CANDLES 🎂</span>
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base mt-2 font-light">
-            {candlesBlown
-              ? "All candles are blown out! Pavan's birthday wish is coming true! ✨"
-              : "Tap the button or the flames to blow out Pavan's birthday candles!"}
+          <p className="text-slate-300 text-sm sm:text-base mt-2 font-light max-w-md mx-auto">
+            {allCandlesBlown
+              ? "All candles are out. Make sure you made a good wish."
+              : "Click each flame or tap the button to blow out your candles."}
           </p>
         </div>
 
-        {/* SVG Cake Container */}
-        <div className="relative w-64 sm:w-80 mx-auto my-8 select-none">
-          {/* Animated SVG Birthday Cake */}
-          <svg viewBox="0 0 300 240" className="w-full h-auto drop-shadow-[0_15px_30px_rgba(0,0,0,0.5)]">
-            {/* Cake Plate */}
-            <ellipse cx="150" cy="220" rx="130" ry="18" fill="#1E293B" stroke="#F59E0B" strokeWidth="3" />
+        {/* Animated SVG Birthday Cake */}
+        <div className="relative w-72 sm:w-88 mx-auto my-5 select-none">
+          <svg viewBox="0 0 300 240" className="w-full h-auto drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+            {/* Platter */}
+            <ellipse cx="150" cy="222" rx="136" ry="16" fill="#18181B" stroke="#D97706" strokeWidth="2.5" />
+            <ellipse cx="150" cy="219" rx="128" ry="12" fill="#27272A" />
 
             {/* Bottom Cake Layer */}
-            <path d="M 40 170 Q 150 200 260 170 L 260 205 Q 150 235 40 205 Z" fill="#7C2D12" />
-            <path d="M 40 140 Q 150 170 260 140 L 260 175 Q 150 205 40 175 Z" fill="#B45309" />
-            {/* Chocolate frosting drip */}
-            <path d="M 40 140 Q 60 160 80 145 Q 100 165 120 145 Q 140 165 160 145 Q 180 165 200 145 Q 220 165 240 145 Q 260 160 260 140" fill="none" stroke="#FEF3C7" strokeWidth="6" strokeLinecap="round" />
+            <path d="M 38 165 Q 150 195 262 165 L 262 205 Q 150 235 38 205 Z" fill="#3B1219" />
+            <path d="M 38 135 Q 150 165 262 135 L 262 172 Q 150 202 38 172 Z" fill="#581C26" />
 
-            {/* Top Cake Layer */}
-            <path d="M 70 100 Q 150 125 230 100 L 230 135 Q 150 160 70 135 Z" fill="#D97706" />
-            {/* Cream Top frosting */}
-            <ellipse cx="150" cy="100" rx="80" ry="20" fill="#FEF3C7" />
+            {/* Icing Drips */}
+            <path
+              d="M 38 135 Q 55 155 72 138 Q 90 160 110 138 Q 130 162 150 138 Q 170 162 190 138 Q 210 160 228 138 Q 245 155 262 135"
+              fill="none"
+              stroke="#FDE68A"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
 
-            {/* Candles (3 Candles) */}
-            {[
-              { id: 1, cx: 110, cy: 95 },
-              { id: 2, cx: 150, cy: 92 },
-              { id: 3, cx: 190, cy: 95 }
-            ].map((candle) => (
-              <g key={candle.id} onClick={handleBlowCandles} className="cursor-pointer">
-                {/* Candle Stick */}
-                <rect x={candle.cx - 5} y={candle.cy - 35} width="10" height="35" rx="3" fill="url(#candleGrad)" />
+            {/* Middle Layer */}
+            <path d="M 60 98 Q 150 125 240 98 L 240 135 Q 150 162 60 135 Z" fill="#881337" />
+            {/* Top Frosting */}
+            <ellipse cx="150" cy="98" rx="90" ry="22" fill="#FEF3C7" />
+
+            {/* Birthday Chocolate Nameplate */}
+            <rect x="85" y="104" width="130" height="22" rx="6" fill="#1C1917" stroke="#F59E0B" strokeWidth="1.5" />
+            <text x="150" y="119" textAnchor="middle" fill="#FDE68A" fontSize="9" fontWeight="bold" letterSpacing="1">
+              HAPPY BIRTHDAY PRATHAM
+            </text>
+
+            {/* 5 Animated Candles */}
+            {candles.map((candle) => (
+              <g
+                key={candle.id}
+                onClick={() => candle.isLit && extinguishCandle(candle.id)}
+                className="cursor-pointer"
+              >
+                {/* Stick */}
+                <rect
+                  x={candle.cx - 4.5}
+                  y={candle.cy - 36}
+                  width="9"
+                  height="36"
+                  rx="3"
+                  fill="url(#goldCandleGrad)"
+                />
                 {/* Wick */}
-                <line x1={candle.cx} y1={candle.cy - 35} x2={candle.cx} y2={candle.cy - 42} stroke="#334155" strokeWidth="2" />
+                <line
+                  x1={candle.cx}
+                  y1={candle.cy - 36}
+                  x2={candle.cx}
+                  y2={candle.cy - 43}
+                  stroke="#27272A"
+                  strokeWidth="2"
+                />
 
-                {/* Flame (Only visible if not blown) */}
-                {!candlesBlown && (
+                {/* Animated Flame */}
+                {candle.isLit ? (
                   <motion.g
                     animate={{
                       scale: [1, 1.15, 0.95, 1],
                       opacity: [0.9, 1, 0.85, 0.9]
                     }}
-                    transition={{ repeat: Infinity, duration: 0.6 + candle.id * 0.1 }}
+                    transition={{ repeat: Infinity, duration: 0.5 + candle.id * 0.1 }}
                   >
-                    <ellipse cx={candle.cx} cy={candle.cy - 50} rx="7" ry="12" fill="#F59E0B" />
-                    <ellipse cx={candle.cx} cy={candle.cy - 48} rx="4" ry="8" fill="#FDE047" />
+                    <ellipse cx={candle.cx} cy={candle.cy - 52} rx="6.5" ry="11" fill="#F59E0B" />
+                    <ellipse cx={candle.cx} cy={candle.cy - 50} rx="3.5" ry="7" fill="#FEF08A" />
                   </motion.g>
-                )}
-
-                {/* Smoke particle when blown out */}
-                {candlesBlown && (
+                ) : (
                   <motion.circle
-                    initial={{ opacity: 0.8, r: 2, cy: candle.cy - 45 }}
-                    animate={{ opacity: 0, r: 12, cy: candle.cy - 75 }}
-                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 1 }}
+                    initial={{ opacity: 0.8, r: 2, cy: candle.cy - 46 }}
+                    animate={{ opacity: 0, r: 9, cy: candle.cy - 72, cx: candle.cx + (candle.id % 2 === 0 ? 4 : -4) }}
+                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.8 }}
                     cx={candle.cx}
-                    fill="#94A3B8"
+                    fill="#CBD5E1"
                   />
                 )}
               </g>
             ))}
 
             <defs>
-              <linearGradient id="candleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#38BDF8" />
-                <stop offset="50%" stopColor="#818CF8" />
-                <stop offset="100%" stopColor="#C084FC" />
+              <linearGradient id="goldCandleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#F59E0B" />
+                <stop offset="50%" stopColor="#FEF08A" />
+                <stop offset="100%" stopColor="#D97706" />
               </linearGradient>
             </defs>
           </svg>
         </div>
 
         {/* Action Controls */}
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          {!candlesBlown ? (
+        <div className="flex flex-wrap items-center justify-center gap-3.5 mt-5">
+          {!allCandlesBlown ? (
             <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleBlowCandles}
-              className="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 font-extrabold text-base sm:text-lg rounded-2xl shadow-[0_10px_25px_rgba(245,158,11,0.4)] transition-all cursor-pointer flex items-center gap-2"
+              whileHover={{ scale: 1.04, boxShadow: '0 0 30px rgba(245,158,11,0.5)' }}
+              whileTap={{ scale: 0.96 }}
+              onClick={blowAllCandles}
+              className="px-7 py-3 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 text-slate-950 font-bold text-sm sm:text-base rounded-2xl shadow-md transition-all cursor-pointer flex items-center gap-2"
             >
-              <Flame className="w-5 h-5 fill-slate-950" />
-              <span>BLOW OUT CANDLES 💨</span>
+              <Wind className="w-4 h-4" />
+              <span>Blow out all candles</span>
             </motion.button>
           ) : (
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleRelight}
-              className="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-sm sm:text-base rounded-2xl border border-amber-500/30 transition-all cursor-pointer flex items-center gap-2"
-            >
-              <RefreshCw className="w-4 h-4 text-amber-400" />
-              <span>Relight Candles 🕯️</span>
-            </motion.button>
+            <div className="flex flex-wrap items-center gap-3">
+              <motion.button
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={handleRelight}
+                className="px-5 py-2.5 bg-slate-900/90 hover:bg-slate-800 text-amber-300 font-medium text-sm rounded-2xl border border-amber-500/30 transition-all cursor-pointer flex items-center gap-2"
+              >
+                <RefreshCw className="w-4 h-4 text-amber-400" />
+                <span>Relight candles</span>
+              </motion.button>
+
+              <button
+                onClick={triggerCakeCelebration}
+                className="px-5 py-2.5 bg-rose-950/80 hover:bg-rose-900 text-rose-200 font-medium text-sm rounded-2xl border border-rose-500/30 transition-all cursor-pointer flex items-center gap-1.5"
+              >
+                <Sparkles className="w-4 h-4 text-rose-400" />
+                <span>More confetti</span>
+              </button>
+            </div>
           )}
         </div>
 
-        {/* Birthday Wish Form after Candles are blown */}
+        {/* Surprise Unlocked after candles are blown out */}
         <AnimatePresence>
-          {candlesBlown && (
+          {allCandlesBlown && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-8 pt-6 border-t border-slate-700/60 max-w-md mx-auto"
+              transition={{ duration: 0.5 }}
+              className="mt-9 pt-7 border-t border-amber-500/25 max-w-xl mx-auto"
             >
+              {/* Dad Coupon Surprises */}
+              <div className="mb-6">
+                <h4 className="text-lg sm:text-xl font-bold text-white mb-1.5 font-heading">
+                  Claim your birthday voucher
+                </h4>
+                <p className="text-slate-300 text-xs sm:text-sm font-light mb-4">
+                  As your unofficial dad, I will honor whichever one you pick:
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                  {[
+                    { id: 1, title: '🚗 Road Trip Pass', desc: 'I drive the entire trip next time. You get shotgun and control the music.' },
+                    { id: 2, title: '🛡️ Free Pass', desc: '24 hours completely free of me giving you unsolicited life advice.' },
+                    { id: 3, title: '🎱 Pool Hall Truce', desc: 'I will officially admit on record that you won that game.' }
+                  ].map((coupon) => (
+                    <button
+                      key={coupon.id}
+                      onClick={() => {
+                        sounds.playFanfare();
+                        setRevealedCoupon(coupon.id);
+                      }}
+                      className={`p-3.5 rounded-2xl border text-xs transition-all cursor-pointer ${
+                        revealedCoupon === coupon.id
+                          ? 'bg-amber-500/20 border-amber-400 text-amber-200 shadow-md'
+                          : 'bg-black/40 border-slate-700/60 text-slate-300 hover:border-amber-500/40'
+                      }`}
+                    >
+                      <Gift className="w-4 h-4 text-amber-400 mb-1" />
+                      <p className="font-bold text-white text-xs mb-1">{coupon.title}</p>
+                      <p className="text-[11px] text-slate-400">{coupon.desc}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Wish Registration Form */}
               {!submittedWish ? (
-                <form onSubmit={handleWishSubmit} className="space-y-3">
-                  <div className="flex items-center justify-center gap-2 text-amber-300 text-sm font-semibold">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span>Make a Birthday Wish for Pavan</span>
+                <form onSubmit={handleWishSubmit} className="space-y-3 mt-5">
+                  <div className="flex items-center justify-center gap-1.5 text-amber-300 text-xs sm:text-sm font-medium">
+                    <span>Lock in your birthday wish for this year</span>
                   </div>
                   <input
                     type="text"
                     value={makeWish}
                     onChange={(e) => setMakeWish(e.target.value)}
-                    placeholder="e.g. May you buy your dream car & hit all goals this year! 🚀"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-amber-500/40 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"
+                    placeholder="e.g. Getting that car, hitting my goals, zero stress..."
+                    className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-amber-500/35 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"
                   />
                   <button
                     type="submit"
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-300 text-slate-950 font-bold text-sm shadow-md hover:from-amber-400 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 text-slate-950 font-bold text-sm shadow hover:from-amber-400 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <Heart className="w-4 h-4 fill-slate-950" />
-                    <span>Send Wish to Pavan ✨</span>
+                    <span>Lock in wish</span>
                   </button>
                 </form>
               ) : (
                 <motion.div
-                  initial={{ scale: 0.9, opacity: 0 }}
+                  initial={{ scale: 0.95, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm font-medium"
+                  className="p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-200 text-sm font-medium mt-3"
                 >
-                  🎉 Wish registered for Pavan: <strong className="text-white italic">&quot;{makeWish}&quot;</strong>!
+                  Wish locked in: <strong className="text-white italic">&quot;{makeWish}&quot;</strong>. Now go make it happen.
                 </motion.div>
               )}
             </motion.div>

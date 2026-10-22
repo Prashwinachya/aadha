@@ -2,7 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Play, Pause, Music, Volume2, VolumeX } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const MusicPlayer: React.FC = () => {
+interface Props {
+  autoPlayTrigger?: boolean;
+}
+
+const MusicPlayer: React.FC<Props> = ({ autoPlayTrigger }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -21,6 +25,16 @@ const MusicPlayer: React.FC = () => {
       audioRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (autoPlayTrigger && audioRef.current && !isPlaying) {
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch((err) => {
+        console.warn('Autoplay prevented by browser:', err);
+      });
+    }
+  }, [autoPlayTrigger, isPlaying]);
 
   const togglePlay = async () => {
     if (!audioRef.current) return;
@@ -48,9 +62,9 @@ const MusicPlayer: React.FC = () => {
     <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2">
       {/* Equalizer Spectrum Bars (Only visible when playing) */}
       {isPlaying && (
-        <div className="hidden sm:flex items-end gap-1 px-3 py-2.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-amber-500/30">
+        <div className="hidden sm:flex items-end gap-1 px-3 py-2.5 rounded-full bg-black/80 backdrop-blur-md border border-amber-500/30">
           <motion.div animate={{ height: [6, 18, 10, 22, 6] }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-1 bg-amber-400 rounded-full" />
-          <motion.div animate={{ height: [14, 8, 20, 10, 14] }} transition={{ repeat: Infinity, duration: 0.6 }} className="w-1 bg-amber-300 rounded-full" />
+          <motion.div animate={{ height: [14, 8, 20, 10, 14] }} transition={{ repeat: Infinity, duration: 0.6 }} className="w-1 bg-rose-400 rounded-full" />
           <motion.div animate={{ height: [8, 22, 12, 18, 8] }} transition={{ repeat: Infinity, duration: 0.7 }} className="w-1 bg-yellow-400 rounded-full" />
         </div>
       )}
@@ -61,11 +75,11 @@ const MusicPlayer: React.FC = () => {
         whileTap={{ scale: 0.95 }}
         onClick={togglePlay}
         aria-label={isPlaying ? "Pause music" : "Play music"}
-        className="px-4 py-2.5 rounded-full flex items-center gap-2.5 text-amber-300 hover:text-amber-200 border border-amber-500/40 bg-slate-900/85 backdrop-blur-xl shadow-[0_10px_25px_rgba(0,0,0,0.5)] transition-all cursor-pointer"
+        className="px-4 py-2.5 rounded-full flex items-center gap-2.5 text-amber-300 hover:text-amber-200 border border-amber-500/40 bg-black/85 backdrop-blur-xl shadow-[0_10px_25px_rgba(0,0,0,0.6)] transition-all cursor-pointer"
       >
         <Music className={`w-4 h-4 ${isPlaying ? 'animate-bounce text-amber-400' : 'text-slate-400'}`} />
         <span className="text-xs font-bold tracking-wider uppercase hidden xs:inline">
-          {isPlaying ? 'PARTY BGM' : 'PLAY BGM'}
+          {isPlaying ? 'PARTY BGM ON' : 'PLAY BGM'}
         </span>
         <div className="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center ml-1">
           {isPlaying ? <Pause className="w-3.5 h-3.5 text-amber-300" /> : <Play className="w-3.5 h-3.5 text-amber-300 ml-0.5" />}
@@ -77,7 +91,7 @@ const MusicPlayer: React.FC = () => {
         <button
           onClick={toggleMute}
           aria-label={isMuted ? "Unmute" : "Mute"}
-          className="p-2.5 rounded-full bg-slate-900/85 border border-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer backdrop-blur-md"
+          className="p-2.5 rounded-full bg-black/85 border border-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer backdrop-blur-md"
         >
           {isMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-slate-300" />}
         </button>

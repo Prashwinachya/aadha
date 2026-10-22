@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gamepad2, Trophy, RotateCcw, Sparkles } from 'lucide-react';
+import { Gamepad2, Trophy, RotateCcw, Play } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '../utils/audio';
 
@@ -11,14 +11,15 @@ interface Balloon {
   color: string;
   size: number;
   points: number;
+  emoji: string;
 }
 
-const BALLOON_COLORS = [
-  'bg-amber-500 shadow-amber-500/50',
-  'bg-cyan-500 shadow-cyan-500/50',
-  'bg-purple-500 shadow-purple-500/50',
-  'bg-rose-500 shadow-rose-500/50',
-  'bg-emerald-500 shadow-emerald-500/50'
+const BALLOON_STYLES = [
+  { color: 'bg-gradient-to-tr from-amber-600 to-yellow-400 shadow-amber-500/50', emoji: '👑' },
+  { color: 'bg-gradient-to-tr from-rose-600 to-pink-400 shadow-rose-500/50', emoji: '❤️' },
+  { color: 'bg-gradient-to-tr from-blue-600 to-cyan-400 shadow-cyan-500/50', emoji: '🚗' },
+  { color: 'bg-gradient-to-tr from-purple-600 to-indigo-400 shadow-purple-500/50', emoji: '🎱' },
+  { color: 'bg-gradient-to-tr from-emerald-600 to-teal-400 shadow-emerald-500/50', emoji: '⭐' }
 ];
 
 const BalloonGame: React.FC = () => {
@@ -28,7 +29,6 @@ const BalloonGame: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState(20);
   const [balloons, setBalloons] = useState<Balloon[]>([]);
 
-  // Start mini-game
   const startGame = () => {
     sounds.playFanfare();
     setIsPlaying(true);
@@ -37,7 +37,6 @@ const BalloonGame: React.FC = () => {
     setBalloons([]);
   };
 
-  // Timer countdown loop
   useEffect(() => {
     if (!isPlaying) return;
 
@@ -46,7 +45,7 @@ const BalloonGame: React.FC = () => {
         if (prev <= 1) {
           clearInterval(timer);
           sounds.playFanfare();
-          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+          confetti({ particleCount: 100, spread: 75, origin: { y: 0.6 } });
           setIsPlaying(false);
           setHighScore((currentHigh) => Math.max(currentHigh, score));
           return 0;
@@ -58,29 +57,29 @@ const BalloonGame: React.FC = () => {
     return () => clearInterval(timer);
   }, [isPlaying, score]);
 
-  // Spawn balloons loop
   useEffect(() => {
     if (!isPlaying) return;
 
     const spawner = setInterval(() => {
       setBalloons((prev) => {
-        if (prev.length > 12) return prev;
+        if (prev.length > 14) return prev;
+        const style = BALLOON_STYLES[Math.floor(Math.random() * BALLOON_STYLES.length)];
         const newBalloon: Balloon = {
           id: Date.now() + Math.random(),
           x: Math.random() * 85 + 5,
-          speed: 3 + Math.random() * 4,
-          color: BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)],
-          size: 45 + Math.random() * 25,
+          speed: 2.8 + Math.random() * 3.5,
+          color: style.color,
+          emoji: style.emoji,
+          size: 48 + Math.random() * 20,
           points: 10
         };
-        return [...prev, newBalloon].slice(-15);
+        return [...prev, newBalloon].slice(-16);
       });
-    }, 700);
+    }, 650);
 
     return () => clearInterval(spawner);
   }, [isPlaying]);
 
-  // Pop a balloon
   const popBalloon = (id: number, points: number) => {
     sounds.playPop();
     setScore((prev) => prev + points);
@@ -88,61 +87,61 @@ const BalloonGame: React.FC = () => {
   };
 
   return (
-    <section id="game" className="relative z-10 py-12 px-4 max-w-4xl mx-auto">
-      <div className="glass-panel p-6 sm:p-10 rounded-3xl border border-cyan-500/30 shadow-[0_20px_50px_rgba(6,182,212,0.15)] relative overflow-hidden">
+    <section id="game" className="relative z-10 py-16 px-4 max-w-4xl mx-auto content-auto">
+      <div className="glass-panel-gold p-6 sm:p-10 rounded-3xl border border-amber-500/30 shadow-[0_20px_50px_rgba(245,158,11,0.15)] relative overflow-hidden">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cyan-500/10 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2">
-            <Gamepad2 className="w-4 h-4 text-cyan-400" />
-            <span>PAVAN&apos;S BIRTHDAY ARCADE</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 text-amber-300 text-xs font-medium tracking-wide mb-2">
+            <Gamepad2 className="w-4 h-4 text-amber-400" />
+            <span>Mini Game</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-heading">
-            BALLOON POP <span className="text-gradient-cyan">CHALLENGE 🎈</span>
+          <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight font-heading">
+            BALLOON POP <span className="text-gradient-cinematic font-cinzel">CHALLENGE</span>
           </h2>
-          <p className="text-slate-300 text-sm mt-1 font-light">
-            Pop as many party balloons as you can before the time runs out!
+          <p className="text-slate-300 text-xs sm:text-sm mt-1 font-light">
+            A quick test of your reflexes. Pop as many as you can in 20 seconds.
           </p>
         </div>
 
         {/* Game Stats Bar */}
-        <div className="flex items-center justify-around bg-slate-900/80 p-4 rounded-2xl border border-slate-700/60 mb-6 max-w-md mx-auto">
+        <div className="flex items-center justify-around bg-black/60 p-3.5 rounded-2xl border border-slate-800 mb-6 max-w-md mx-auto">
           <div className="text-center">
-            <span className="text-xs text-slate-400 uppercase font-semibold">Time</span>
-            <p className={`text-2xl font-extrabold ${timeLeft <= 5 && isPlaying ? 'text-rose-400 animate-pulse' : 'text-cyan-400'}`}>
+            <span className="text-[11px] text-slate-400 uppercase font-medium">Time</span>
+            <p className={`text-2xl font-bold ${timeLeft <= 5 && isPlaying ? 'text-rose-400 animate-pulse' : 'text-amber-400'}`}>
               {timeLeft}s
             </p>
           </div>
-          <div className="h-8 w-px bg-slate-700" />
+          <div className="h-7 w-px bg-slate-800" />
           <div className="text-center">
-            <span className="text-xs text-slate-400 uppercase font-semibold">Score</span>
-            <p className="text-2xl font-extrabold text-amber-400">{score}</p>
+            <span className="text-[11px] text-slate-400 uppercase font-medium">Score</span>
+            <p className="text-2xl font-bold text-amber-300">{score}</p>
           </div>
-          <div className="h-8 w-px bg-slate-700" />
+          <div className="h-7 w-px bg-slate-800" />
           <div className="text-center">
-            <span className="text-xs text-slate-400 uppercase font-semibold">High Score</span>
-            <p className="text-2xl font-extrabold text-purple-400">{highScore}</p>
+            <span className="text-[11px] text-slate-400 uppercase font-medium">High Score</span>
+            <p className="text-2xl font-bold text-rose-400">{highScore}</p>
           </div>
         </div>
 
         {/* Game Screen Canvas Box */}
-        <div className="relative w-full h-[360px] bg-slate-950/80 rounded-2xl border border-slate-800 overflow-hidden shadow-inner flex flex-col items-center justify-center">
+        <div className="relative w-full h-[350px] bg-black/80 rounded-2xl border border-slate-800/80 overflow-hidden shadow-inner flex flex-col items-center justify-center">
           {!isPlaying && (
             <div className="text-center p-6 z-20">
-              <Trophy className="w-12 h-12 text-amber-400 mx-auto mb-3 animate-bounce" />
-              <h3 className="text-2xl font-bold text-white mb-2">
-                {score > 0 ? `Final Score: ${score} Points! 🎉` : 'Ready to Pop Balloons?'}
+              <Trophy className="w-10 h-10 text-amber-400 mx-auto mb-2.5 animate-bounce" />
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-1.5 font-heading">
+                {score > 0 ? `Final Score: ${score}` : 'Ready to play?'}
               </h3>
-              <p className="text-slate-400 text-sm mb-6 max-w-xs mx-auto">
+              <p className="text-slate-400 text-xs sm:text-sm mb-5 max-w-xs mx-auto font-light">
                 {score > 0
-                  ? 'Great score! Can you beat your high score?'
-                  : 'Tap the start button to begin the 20-second party popping spree!'}
+                  ? 'Not bad. Can you beat your score?'
+                  : 'Tap below to start the timer.'}
               </p>
               <button
                 onClick={startGame}
-                className="px-8 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold text-base rounded-2xl shadow-lg hover:from-cyan-400 transition-all cursor-pointer flex items-center gap-2 mx-auto"
+                className="px-7 py-3 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300 text-slate-950 font-bold text-sm sm:text-base rounded-2xl shadow hover:from-amber-400 transition-all cursor-pointer flex items-center gap-2 mx-auto"
               >
-                {score > 0 ? <RotateCcw className="w-5 h-5" /> : <Sparkles className="w-5 h-5" />}
-                <span>{score > 0 ? 'PLAY AGAIN 🔄' : 'START GAME 🎈'}</span>
+                {score > 0 ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                <span>{score > 0 ? 'Play again' : 'Start game'}</span>
               </button>
             </div>
           )}
@@ -153,12 +152,12 @@ const BalloonGame: React.FC = () => {
               {balloons.map((b) => (
                 <motion.button
                   key={b.id}
-                  initial={{ y: '360px', opacity: 1, scale: 0.8 }}
-                  animate={{ y: '-60px' }}
-                  exit={{ scale: 1.5, opacity: 0 }}
+                  initial={{ y: '350px', opacity: 1, scale: 0.8 }}
+                  animate={{ y: '-70px' }}
+                  exit={{ scale: 1.4, opacity: 0 }}
                   transition={{ duration: b.speed, ease: 'linear' }}
                   onClick={() => popBalloon(b.id, b.points)}
-                  className={`absolute rounded-full shadow-lg ${b.color} cursor-pointer flex items-center justify-center text-white text-xs font-bold transition-transform active:scale-125 select-none`}
+                  className={`absolute rounded-full shadow-lg ${b.color} cursor-pointer flex items-center justify-center text-white text-base font-bold transition-transform active:scale-120 select-none`}
                   style={{
                     left: `${b.x}%`,
                     width: `${b.size}px`,
@@ -166,7 +165,7 @@ const BalloonGame: React.FC = () => {
                     borderRadius: '50% 50% 50% 50% / 40% 40% 60% 60%'
                   }}
                 >
-                  🎈
+                  <span>{b.emoji}</span>
                 </motion.button>
               ))}
             </AnimatePresence>

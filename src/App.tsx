@@ -5,25 +5,34 @@ import IntroGate from './components/IntroGate';
 import NavigationHeader from './components/NavigationHeader';
 import HeroSection from './components/HeroSection';
 import PhotoGallery from './components/PhotoGallery';
+import OurStoryTimeline from './components/OurStoryTimeline';
+import DadLetter from './components/DadLetter';
 import InteractiveCake from './components/InteractiveCake';
-import WishesSection from './components/WishesSection';
 import BalloonGame from './components/BalloonGame';
+import FinalReveal from './components/FinalReveal';
 import MusicPlayer from './components/MusicPlayer';
 
 function App() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [activeTab, setActiveTab] = useState('hero');
-  const [theme, setTheme] = useState('gold');
+  const [autoPlayMusic, setAutoPlayMusic] = useState(false);
+
+  const handleUnlock = (startAudio = true) => {
+    setIsUnlocked(true);
+    if (startAudio) {
+      setAutoPlayMusic(true);
+    }
+  };
 
   return (
-    <div className="min-h-screen relative overflow-x-hidden selection:bg-amber-400 selection:text-slate-950 font-sans">
+    <div className="min-h-screen relative overflow-x-hidden selection:bg-amber-500 selection:text-black font-sans bg-black">
       {/* Particle & Ambient background mesh */}
-      <ParticleBackground theme={theme} />
+      <ParticleBackground />
 
       {/* Intro VIP Gate Screen */}
       <AnimatePresence>
         {!isUnlocked && (
-          <IntroGate key="intro" onUnlock={() => setIsUnlocked(true)} />
+          <IntroGate key="intro" onUnlock={handleUnlock} />
         )}
       </AnimatePresence>
 
@@ -33,32 +42,32 @@ function App() {
           <NavigationHeader
             activeTab={activeTab}
             setActiveTab={setActiveTab}
-            theme={theme}
-            setTheme={setTheme}
           />
 
-          <main className="space-y-12 flex-grow">
+          <main className="space-y-12 sm:space-y-16 flex-grow">
             <HeroSection />
             <PhotoGallery />
+            <OurStoryTimeline />
+            <DadLetter />
             <InteractiveCake />
-            <WishesSection />
             <BalloonGame />
+            <FinalReveal />
           </main>
 
           {/* Footer Branding */}
-          <footer className="mt-16 pt-8 pb-6 text-center border-t border-slate-800/60 max-w-4xl mx-auto w-full px-4">
-            <p className="text-slate-400 text-xs sm:text-sm font-light">
-              Crafted with ❤️ for <span className="text-amber-400 font-semibold">PAVAN&apos;S BIRTHDAY CELEBRATION 🎂</span>
+          <footer className="mt-20 pt-8 pb-10 text-center border-t border-slate-800/80 max-w-4xl mx-auto w-full px-4">
+            <p className="text-slate-300 text-sm font-light">
+              Made for <span className="text-amber-400 font-medium">Pratham&apos;s birthday</span> by his best friend and unofficial dad.
             </p>
-            <p className="text-slate-500 text-[11px] mt-1">
-              Cheers to health, prosperity, happiness & endless success!
+            <p className="text-slate-500 text-xs mt-2 font-mono">
+              “No matter how much you grow up, you&apos;ll always be my son.”
             </p>
           </footer>
         </div>
       )}
 
       {/* Persistent Background Music Player */}
-      <MusicPlayer />
+      <MusicPlayer autoPlayTrigger={autoPlayMusic} />
     </div>
   );
 }
