@@ -6,24 +6,24 @@ import { sounds } from '../utils/audio';
 
 const FINALE_PHOTOS = [
   {
-    url: '/photos/IMG_9165.PNG',
-    title: 'Brothers through it all',
-    subtitle: 'Side by side'
+    url: '/photos/IMG_0208.PNG',
+    title: 'The Sunglasses Look',
+    subtitle: 'Shades on indoors, unbothered as always'
   },
   {
-    url: '/photos/58383e56-d32b-444d-a5f8-49db2d42c0ea.JPG',
-    title: 'Where it started',
-    subtitle: 'Always had that same smirk'
+    url: '/photos/IMG_0867.jpg',
+    title: 'Pool Table Focus',
+    subtitle: 'That game face before every shot'
   },
   {
-    url: '/photos/37db8fb9-008c-410d-ab21-93fe47cc6927 2.jpg',
-    title: 'Another year down',
-    subtitle: 'Here’s to the next chapter'
+    url: '/photos/IMG_0889_Original.jpg',
+    title: 'That Foggy Road Trip',
+    subtitle: 'Windows down, nowhere we had to be'
   },
   {
-    url: '/photos/IMG_2315.jpg',
-    title: 'Looking sharp',
-    subtitle: 'Ready for whatever’s next'
+    url: '/photos/IMG_0943.jpg',
+    title: 'Boot Chill',
+    subtitle: 'Just sitting there, talking about nothing'
   }
 ];
 
@@ -62,7 +62,7 @@ const FinalReveal: React.FC = () => {
   const handleCopyMessage = () => {
     sounds.playClick();
     navigator.clipboard.writeText(
-      "No matter how much you grow up, you'll always be my son. Happy Birthday, Pratham! ❤️"
+      "From two kids on the same street to brothers for life. Happy Birthday, Abhish! ❤️"
     );
     setCopied(true);
     setTimeout(() => setCopied(false), 3000);
@@ -98,9 +98,9 @@ const FinalReveal: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight font-heading mb-5"
         >
-          “No matter how much you grow up, <br className="hidden sm:inline" />
-          <span className="text-gradient-cinematic font-cinzel">you&apos;ll always be my son.</span> <br />
-          Happy Birthday, Pratham! <span className="text-rose-500 inline-block">❤️</span>”
+          “Some things never change — <br className="hidden sm:inline" />
+          <span className="text-gradient-cinematic font-cinzel">you&apos;re still my brother.</span> <br />
+          Happy Birthday, Abhish! <span className="text-rose-500 inline-block">❤️</span>”
         </motion.h2>
 
         <p className="text-slate-300 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed mb-9">

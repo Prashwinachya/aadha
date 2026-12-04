@@ -117,7 +117,7 @@ const InteractiveCake: React.FC = () => {
             {/* Birthday Chocolate Nameplate */}
             <rect x="85" y="104" width="130" height="22" rx="6" fill="#1C1917" stroke="#F59E0B" strokeWidth="1.5" />
             <text x="150" y="119" textAnchor="middle" fill="#FDE68A" fontSize="9" fontWeight="bold" letterSpacing="1">
-              HAPPY BIRTHDAY PRATHAM
+              HAPPY BIRTHDAY ABHISH
             </text>
 
             {/* 5 Animated Candles */}
@@ -225,13 +225,13 @@ const InteractiveCake: React.FC = () => {
               transition={{ duration: 0.5 }}
               className="mt-9 pt-7 border-t border-amber-500/25 max-w-xl mx-auto"
             >
-              {/* Dad Coupon Surprises */}
+              {/* Birthday Coupons */}
               <div className="mb-6">
                 <h4 className="text-lg sm:text-xl font-bold text-white mb-1.5 font-heading">
                   Claim your birthday voucher
                 </h4>
                 <p className="text-slate-300 text-xs sm:text-sm font-light mb-4">
-                  As your unofficial dad, I will honor whichever one you pick:
+                  Pick whichever one you want — I&apos;ll actually honor it:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">

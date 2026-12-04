@@ -8,7 +8,7 @@ interface StoryChapter {
   title: string;
   subtitle: string;
   content: string;
-  dadQuote: string;
+  quote: string;
   icon: React.ElementType;
   tagColor: string;
 }
@@ -17,10 +17,10 @@ const CHAPTERS: StoryChapter[] = [
   {
     id: 'ch-1',
     phase: 'Chapter 1',
-    title: 'How You Became "My Son"',
-    subtitle: 'The unofficial adoption',
-    content: 'It started out as pure banter. Giving you life advice you never asked for, making fun of your decisions, and telling you to fix your sleep schedule. Before we knew it, calling you "my son" became second nature, and it ended up sticking for good.',
-    dadQuote: '“You never had a say in getting adopted, but you lucked out anyway.”',
+    title: 'How We Became Brothers',
+    subtitle: 'From neighbors to family',
+    content: 'We started out as two kids on the same street, arguing over nothing and copying each other’s homework. Somewhere along the way you stopped being just a friend and turned into the brother I never actually had.',
+    quote: '“You never asked to be my brother, but you got stuck with it anyway.”',
     icon: ShieldCheck,
     tagColor: 'from-amber-500/20 to-yellow-500/10 border-amber-500/30 text-amber-300'
   },
@@ -30,7 +30,7 @@ const CHAPTERS: StoryChapter[] = [
     title: 'Road Trips & Getting Lost',
     subtitle: 'Windows down, zero direction',
     content: 'Sunroof popped open, cold air hitting our faces, and whatever random playlist we had on repeat at full volume. Some of our best conversations happened on empty roads where neither of us cared where we were actually going.',
-    dadQuote: '“Questionable navigation, but great company.”',
+    quote: '“Questionable navigation, but I’d do every one of those drives again.”',
     icon: Compass,
     tagColor: 'from-rose-500/20 to-pink-500/10 border-rose-500/30 text-rose-300'
   },
@@ -40,7 +40,7 @@ const CHAPTERS: StoryChapter[] = [
     title: 'Late Nights & Big Dreams',
     subtitle: 'Talking about what lies ahead',
     content: 'Between the pool games and the roasts, we have spent a lot of late nights talking about our careers, our goals, and where we want to be in the next few years. Having a friend who actually listens and pushes you forward is something I never take for granted.',
-    dadQuote: '“Always in your corner, whatever you decide to pursue.”',
+    quote: '“Always in your corner, whatever you decide to do.”',
     icon: Flame,
     tagColor: 'from-amber-500/20 to-orange-500/10 border-amber-500/30 text-amber-300'
   },
@@ -50,17 +50,17 @@ const CHAPTERS: StoryChapter[] = [
     title: 'The Unspoken Code',
     subtitle: 'One look across the room',
     content: 'We are at the point where we do not even need words. One smirk across the room, one dumb inside joke that nobody else gets, and we are both laughing. That kind of friendship is rare.',
-    dadQuote: '“Nobody else gets our humor, and that is probably for the best.”',
+    quote: '“Nobody else gets our humor, and that is probably for the best.”',
     icon: Heart,
     tagColor: 'from-rose-500/20 to-purple-500/10 border-rose-500/30 text-rose-300'
   },
   {
     id: 'ch-5',
     phase: 'Chapter 5',
-    title: 'Watching You Grow',
-    subtitle: 'Genuinely proud of you',
-    content: 'Seeing how you handle yourself, how you take on challenges, and the kind of person you are makes me seriously proud. You are growing up fast, but you are doing it right.',
-    dadQuote: '“Proud of you, kid. Always will be.”',
+    title: 'Growing Up Together',
+    subtitle: 'Still the same two kids',
+    content: 'We have both changed a lot since we were kids, but you still laugh at the same dumb jokes and still pick up the phone when it matters. Watching you figure your life out and grow into who you are has been seriously cool to see.',
+    quote: '“Proud of you, always.”',
     icon: Sparkles,
     tagColor: 'from-amber-500/20 to-yellow-500/10 border-amber-500/30 text-amber-300'
   }
@@ -79,7 +79,7 @@ const OurStoryTimeline: React.FC = () => {
           OUR STORY &amp; <span className="text-gradient-cinematic font-cinzel">BOND</span>
         </h2>
         <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto font-light leading-relaxed">
-          How an ordinary friendship turned into an unofficial father-son comedy.
+          How a couple of kids from the same street turned into brothers for life.
         </p>
       </div>
 
@@ -130,7 +130,7 @@ const OurStoryTimeline: React.FC = () => {
                     </p>
 
                     <div className="p-3 rounded-xl bg-black/60 border border-amber-500/20 text-amber-200/90 text-xs sm:text-sm italic font-serif">
-                      {chapter.dadQuote}
+                      {chapter.quote}
                     </div>
                   </div>
                 </div>

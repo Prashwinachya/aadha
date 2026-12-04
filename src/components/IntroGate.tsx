@@ -16,7 +16,7 @@ const IntroGate: React.FC<Props> = ({ onUnlock }) => {
   useEffect(() => {
     // Stage 0: "Wait... someone very special was born today."
     const t1 = setTimeout(() => {
-      setStage(1); // Reveal PRATHAM
+      setStage(1); // Reveal ABHISH
       sounds.playSparkle();
     }, 2200);
 
@@ -145,19 +145,19 @@ const IntroGate: React.FC<Props> = ({ onUnlock }) => {
               transition={{ duration: 0.6 }}
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-950/60 border border-rose-500/30 text-rose-300 text-xs font-medium tracking-wide mb-4">
-                <span>To my best friend &amp; unofficial son</span>
+                <span>To my brother from the very first day</span>
               </div>
 
               <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-3 text-white font-heading">
                 IT&apos;S TIME FOR <br />
                 <span className="text-gradient-gold drop-shadow-[0_0_40px_rgba(245,158,11,0.5)] font-cinzel">
-                  PRATHAM
+                  ABHISH
                 </span>
               </h1>
 
               <p className="text-slate-300 text-sm sm:text-base mb-8 max-w-md mx-auto font-light leading-relaxed">
                 Put together a little something for you to celebrate your birthday.
-                A few of our favorite memories, some laughs, and a reminder that you&apos;re stuck with me for life.
+                A few memories from all the years we&apos;ve known each other, some laughs, and a reminder that you&apos;re stuck with me for life.
               </p>
 
               {/* Countdown or Direct Enter Buttons */}

@@ -1,6 +1,6 @@
-# Pavan's Birthday Celebration 🎂👑⚡
+# Abhish's Birthday Celebration 🎂👑⚡
 
-An interactive, ultra-sleek, modern web application built for **Pavan's Birthday**!
+An interactive, ultra-sleek, modern web application built for **Abhish's Birthday** — by his best friend since childhood.
 
 ## ✨ Key Features
 - **VIP Surprise Entrance Gate**: Interactive entrance experience with sound effects and party chimes.

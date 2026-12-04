@@ -6,7 +6,7 @@ import NavigationHeader from './components/NavigationHeader';
 import HeroSection from './components/HeroSection';
 import PhotoGallery from './components/PhotoGallery';
 import OurStoryTimeline from './components/OurStoryTimeline';
-import DadLetter from './components/DadLetter';
+import BestFriendLetter from './components/BestFriendLetter';
 import InteractiveCake from './components/InteractiveCake';
 import BalloonGame from './components/BalloonGame';
 import FinalReveal from './components/FinalReveal';
@@ -48,7 +48,7 @@ function App() {
             <HeroSection />
             <PhotoGallery />
             <OurStoryTimeline />
-            <DadLetter />
+            <BestFriendLetter />
             <InteractiveCake />
             <BalloonGame />
             <FinalReveal />
@@ -57,10 +57,10 @@ function App() {
           {/* Footer Branding */}
           <footer className="mt-20 pt-8 pb-10 text-center border-t border-slate-800/80 max-w-4xl mx-auto w-full px-4">
             <p className="text-slate-300 text-sm font-light">
-              Made for <span className="text-amber-400 font-medium">Pratham&apos;s birthday</span> by his best friend and unofficial dad.
+              Made for <span className="text-amber-400 font-medium">Abhish&apos;s birthday</span> by his best friend since we were kids.
             </p>
             <p className="text-slate-500 text-xs mt-2 font-mono">
-              “No matter how much you grow up, you&apos;ll always be my son.”
+              “From two kids on the same street to brothers for life.”
             </p>
           </footer>
         </div>

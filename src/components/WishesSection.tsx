@@ -14,33 +14,33 @@ interface WishMessage {
 const INITIAL_WISHES: WishMessage[] = [
   {
     id: 'w-1',
-    name: 'Brotherhood Squad 👑',
-    message: 'Happy Birthday Pavan! May this year bring you immense success, luxury, joy, and healthy moments. Keep shining brother!',
+    name: 'The Old Crew 👑',
+    message: 'Happy birthday, Abhish. Same street, same nonsense, same friendship after all these years. Here’s to the next chapter, brother.',
     time: 'Just now',
     emoji: '🔥'
   },
   {
     id: 'w-2',
-    name: 'Foodie & Chill Crew 🍔',
-    message: 'Wishing you a fantastic birthday Pavan! Unlimited good food, great trips, and epic memories ahead!',
+    name: 'The Foodie Crew 🍔',
+    message: 'Happy birthday, Abhish. Another year of midnight food runs and questionable decisions together. Wouldn’t trade it for anything.',
     time: '5m ago',
     emoji: '🥳'
   },
   {
     id: 'w-3',
-    name: 'Future Millionaire Club 🚀',
-    message: 'Happy Birthday Boss Pavan! Keep grinding, keep achieving every single goal on your vision board!',
+    name: 'Day Ones 🚀',
+    message: 'Happy birthday, boss. Keep doing your thing — we’ve been watching you grow since day one and we’re still proud of you.',
     time: '12m ago',
     emoji: '👑'
   }
 ];
 
 const RANDOM_TOASTS = [
-  '🥂 To Pavan: The guy who turns ordinary days into legendary memories!',
-  '🚀 May your next 365 days be filled with big wins, zero stress, and high-value happiness!',
-  '⚡ To Pavan: Unlimited health, unstoppable wealth, and endless happiness!',
-  '👑 Happy Birthday Pavan! Keep inspiring everyone around you with your energy and smile!',
-  '🍔 Here’s to more midnight snacks, epic road trips, and endless laughter with Pavan!'
+  '🥂 To Abhish: the guy who turns ordinary days into memories we still laugh about.',
+  '🚀 Another year, same friendship. Watching you grow never gets old.',
+  '⚡ To Abhish: keep the same energy, the same laugh, the same heart. We’re all here for it.',
+  '👑 Happy birthday, Abhish. From the same street to wherever life takes us next — together.',
+  '🍔 Here’s to more midnight snacks, ridiculous arguments, and years of friendship ahead.'
 ];
 
 const WishesSection: React.FC = () => {
@@ -84,7 +84,7 @@ const WishesSection: React.FC = () => {
           <span>CELEBRATION TOASTS & MESSAGES</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-heading">
-          SPECIAL WISHES FOR <span className="text-gradient-gold">PAVAN 📜❤️</span>
+          SPECIAL WISHES FOR <span className="text-gradient-gold">ABHISH 📜❤️</span>
         </h2>
       </div>
 
@@ -97,24 +97,24 @@ const WishesSection: React.FC = () => {
       >
         <div className="flex items-center gap-3 text-amber-400 font-bold text-xl sm:text-2xl mb-6">
           <Quote className="w-8 h-8 text-amber-400 opacity-80" />
-          <span>Dear Pavan, Happy Birthday! 🎂👑</span>
+          <span>Dear Abhish, Happy Birthday! 🎂👑</span>
         </div>
 
         <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-light mb-4">
-          Wishing you a very Happy Birthday and an incredible year ahead! May this brand new chapter of your life be filled with prosperity, good health, peace of mind, and continuous growth. Keep chasing your ambitions with the same passion and confidence that defines you.
+          Happy birthday, man. I could sit here and list every memory we&apos;ve got, but the good ones never fit on a page. We grew up side by side, and somewhere between the dumb fights and the late-night talks, you stopped being just a friend and became family.
         </p>
 
         <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-light mb-4">
-          May your days be packed with genuine happiness, your hard work lead to giant victories, and your journey always be surrounded by true friends and uplifting energy.
+          This year, I hope you get the things you&apos;ve been quietly working toward. And whatever happens, keep that same laugh and that same good heart — that&apos;s the part of you nobody can replace.
         </p>
 
         <p className="text-slate-200 text-base sm:text-lg leading-relaxed font-light mb-6">
-          Enjoy your special day to the absolute fullest! Have a magnificent birthday and an even better year ahead! 🥳🎉✨
+          Enjoy your day, eat way too much cake, and let&apos;s make this year a good one. 🥳🎉✨
         </p>
 
         <div className="pt-6 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-4">
           <span className="text-amber-300 font-semibold text-sm sm:text-base">
-            Cheers to great times & many more milestones together! 🥂✨
+            Here&apos;s to many more years of this. 🥂✨
           </span>
 
           {/* Random Toast Generator Button */}
@@ -151,7 +151,7 @@ const WishesSection: React.FC = () => {
                 type="text"
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
-                placeholder="e.g. Alex / College Buddy"
+                placeholder="e.g. Alex / Old Friend"
                 className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm"
                 required
               />
@@ -159,13 +159,13 @@ const WishesSection: React.FC = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                Your Birthday Wish for Pavan
+                Your Birthday Wish for Abhish
               </label>
               <textarea
                 value={userMsg}
                 onChange={(e) => setUserMsg(e.target.value)}
                 rows={4}
-                placeholder="Write your personal birthday note for Pavan..."
+                placeholder="Write your personal birthday note for Abhish..."
                 className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-sm resize-none"
                 required
               />
@@ -181,7 +181,7 @@ const WishesSection: React.FC = () => {
 
             {postedSuccess && (
               <p className="text-xs text-emerald-400 text-center font-medium animate-bounce mt-2">
-                ✅ Your wish has been posted to Pavan&apos;s wall!
+                ✅ Your wish has been posted to Abhish&apos;s wall!
               </p>
             )}
           </form>
@@ -194,7 +194,7 @@ const WishesSection: React.FC = () => {
               Live Wall Messages ({wishes.length})
             </span>
             <span className="text-xs text-amber-400 font-medium flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5" /> Pavan&apos;s Wall of Love
+              <Sparkles className="w-3.5 h-3.5" /> Abhish&apos;s Wall of Love
             </span>
           </div>
 

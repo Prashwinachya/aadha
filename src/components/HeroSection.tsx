@@ -42,10 +42,10 @@ const HeroSection: React.FC = () => {
         className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-950/70 via-amber-950/50 to-rose-950/70 border border-amber-500/35 text-amber-300 text-xs sm:text-sm font-medium mb-6 shadow-lg backdrop-blur-xl"
       >
         <Crown className="w-4 h-4 text-amber-400" />
-        <span>A little birthday surprise for my boy</span>
+        <span>A little birthday surprise for my oldest friend</span>
       </motion.div>
 
-      {/* Main Headline for Pratham: "HAPPY BIRTHDAY, MY SON ❤️" */}
+      {/* Main Headline for Abhish: "HAPPY BIRTHDAY, ABHISH ❤️" */}
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -55,14 +55,14 @@ const HeroSection: React.FC = () => {
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.1] font-heading mb-4">
           HAPPY BIRTHDAY, <br />
           <span className="text-gradient-cinematic font-cinzel drop-shadow-[0_0_40px_rgba(245,158,11,0.45)]">
-            MY SON
+            ABHISH
           </span>{' '}
           <span className="inline-block text-rose-500">❤️</span>
         </h1>
 
         <p className="text-slate-300 text-base sm:text-lg font-light max-w-2xl mx-auto mt-4 leading-relaxed font-sans">
-          Happy birthday to my best friend, partner in crime, and the only guy I actually introduce as my son.
-          Watching you handle your life, keep your head high, and still stay the same genuine person makes me seriously proud.
+          Happy birthday to my best friend, partner in crime, and the brother I got to choose.
+          We grew up side by side, and watching you become the person you are today makes me seriously proud.
         </p>
       </motion.div>
 
@@ -77,8 +77,8 @@ const HeroSection: React.FC = () => {
 
         <div className="relative rounded-3xl overflow-hidden border border-amber-400/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)] bg-slate-950">
           <img
-            src="/photos/IMG_2315.jpg"
-            alt="Pratham looking sharp in sunglasses"
+            src="/photos/IMG_0208.PNG"
+            alt="Abhish in sunglasses, looking sharp"
             loading="eager"
             decoding="async"
             className="w-full h-[450px] sm:h-[500px] object-cover object-top group-hover:scale-103 transition-transform duration-700 select-none will-change-transform"
@@ -95,7 +95,7 @@ const HeroSection: React.FC = () => {
 
             <span className="px-3 py-1 rounded-full bg-rose-950/80 backdrop-blur-md border border-rose-400/40 text-rose-300 text-xs font-medium flex items-center gap-1 shadow-md">
               <Heart className="w-3 h-3 fill-rose-400 text-rose-400" />
-              <span>My boy</span>
+              <span>My brother</span>
             </span>
           </div>
 
@@ -137,7 +137,7 @@ const HeroSection: React.FC = () => {
         </button>
       </motion.div>
 
-      {/* Dad's Report Card */}
+      {/* Best Friend Report Card */}
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
@@ -165,10 +165,10 @@ const HeroSection: React.FC = () => {
         <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-amber-500/30">
           <div className="flex items-center gap-2 text-amber-400 mb-1.5">
             <Award className="w-4 h-4" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-200/80">Listening to Dad</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-200/80">Taking My Advice</span>
           </div>
           <p className="text-2xl sm:text-3xl font-extrabold text-white font-heading">14%</p>
-          <p className="text-xs text-slate-400 mt-1">Still ignores half my advice.</p>
+          <p className="text-xs text-slate-400 mt-1">Still ignores half of it.</p>
         </div>
 
         <div className="glass-panel-gold p-4 sm:p-5 rounded-2xl border border-amber-500/30">

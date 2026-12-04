@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Maximize2, X, Camera, LayoutGrid, Layers, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { sounds } from '../utils/audio';
@@ -8,98 +8,65 @@ export interface PhotoData {
   url: string;
   title: string;
   badge: string;
-  category: 'all' | 'vip' | 'roadtrip' | 'dadson';
+  category: 'all' | 'vip' | 'roadtrip' | 'duo';
   description: string;
-  dadNote: string;
+  note: string;
   likes: number;
   rotation?: number;
 }
 
-const PRATHAM_PHOTOS: PhotoData[] = [
+const ABHISH_PHOTOS: PhotoData[] = [
   {
     id: 'photo-1',
-    url: '/photos/IMG_2315.jpg',
+    url: '/photos/IMG_0208.PNG',
     title: 'The Sunglasses Look',
     badge: 'Unbothered',
     category: 'vip',
-    description: 'Sitting at the table with shades on and a drink like you own the place. Peak Pratham behavior.',
-    dadNote: '“I still don’t know why you had sunglasses on inside, but you somehow pulled it off.”',
+    description: 'Sitting at the table with shades on and a drink like you own the place. Peak Abhish behavior.',
+    note: '“I still don’t know why you had sunglasses on inside, but you somehow pulled it off.”',
     likes: 184,
     rotation: -1.5
   },
   {
     id: 'photo-2',
-    url: '/photos/IMG_6211.jpg',
+    url: '/photos/IMG_0867.jpg',
     title: 'Pool Table Focus',
     badge: 'Game Night',
     category: 'vip',
     description: 'Lining up the shot like there was serious money on the line.',
-    dadNote: '“You still swear you let me win a few rounds back then. We both know what really happened.”',
+    note: '“You still swear you let me win a few rounds back then. We both know what really happened.”',
     likes: 162,
     rotation: 1.8
   },
   {
     id: 'photo-3',
-    url: '/photos/6584b060-b0bf-4e0c-a2b0-970ea576b2a9 2.JPG',
+    url: '/photos/IMG_0889_Original.jpg',
     title: 'That Foggy Road Trip',
     badge: 'On the Road',
     category: 'roadtrip',
     description: 'Sunroof popped open, cold mist coming through, and our playlist playing way too loud.',
-    dadNote: '“Honestly one of my favorite drives with you. We barely knew where we were going, but it didn’t even matter.”',
+    note: '“Honestly one of my favorite drives with you. We barely knew where we were going, but it didn’t even matter.”',
     likes: 219,
     rotation: -2.2
   },
   {
     id: 'photo-4',
-    url: '/photos/1cbdf05d-3cfe-41eb-80c4-5c88537407f3.JPG',
+    url: '/photos/IMG_0943.jpg',
     title: 'Boot Chill',
     badge: 'Pitstop',
     category: 'roadtrip',
     description: 'Just sitting on the back of the car, enjoying the breeze and doing absolutely nothing.',
-    dadNote: '“White pants on a dusty road trip was a questionable choice, but you made it work.”',
+    note: '“White pants on a dusty road trip was a questionable choice, but you made it work.”',
     likes: 195,
     rotation: 1.2
-  },
-  {
-    id: 'photo-5',
-    url: '/photos/IMG_9165.PNG',
-    title: 'The Two of Us',
-    badge: 'Day Ones',
-    category: 'dadson',
-    description: 'Side by side like always. More like brothers than just friends.',
-    dadNote: '“Calling you my son started out as a joke, but having you in my life is something I’m genuinely thankful for.”',
-    likes: 310,
-    rotation: -1.2
-  },
-  {
-    id: 'photo-6',
-    url: '/photos/37db8fb9-008c-410d-ab21-93fe47cc6927 2.jpg',
-    title: 'Cake Time',
-    badge: 'Another Year',
-    category: 'vip',
-    description: 'Lighting up the candles on your cake and getting ready for the next year.',
-    dadNote: '“Hope every single thing you wished for right here comes true this year, man.”',
-    likes: 247,
-    rotation: 2.1
-  },
-  {
-    id: 'photo-7',
-    url: '/photos/58383e56-d32b-444d-a5f8-49db2d42c0ea.JPG',
-    title: 'Little Pratham',
-    badge: 'Way Back',
-    category: 'dadson',
-    description: 'Hands in pockets and that exact same smirk you still make today.',
-    dadNote: '“Look at you. You were already acting like you ran the neighborhood back then.”',
-    likes: 278,
-    rotation: -2.0
   }
 ];
 
 const PhotoGallery: React.FC = () => {
-  const [photos, setPhotos] = useState<PhotoData[]>(PRATHAM_PHOTOS);
+  const [photos, setPhotos] = useState<PhotoData[]>(ABHISH_PHOTOS);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [viewMode, setViewMode] = useState<'grid' | 'polaroid'>('grid');
-  const [categoryFilter, setCategoryFilter] = useState<'all' | 'vip' | 'roadtrip' | 'dadson'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'vip' | 'roadtrip' | 'duo'>('all');
   const [likedMap, setLikedMap] = useState<Record<string, boolean>>({});
 
   const filteredPhotos = categoryFilter === 'all'
@@ -137,15 +104,16 @@ const PhotoGallery: React.FC = () => {
     setSelectedPhotoIndex(null);
   };
 
-  const navigateLightbox = (direction: 'prev' | 'next') => {
-    if (selectedPhotoIndex === null) return;
+  const navigateLightbox = useCallback((direction: 'prev' | 'next') => {
     sounds.playClick();
-    if (direction === 'prev') {
-      setSelectedPhotoIndex((selectedPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length);
-    } else {
-      setSelectedPhotoIndex((selectedPhotoIndex + 1) % filteredPhotos.length);
-    }
-  };
+    setSelectedPhotoIndex((prev) => {
+      if (prev === null) return prev;
+      if (direction === 'prev') {
+        return (prev - 1 + filteredPhotos.length) % filteredPhotos.length;
+      }
+      return (prev + 1) % filteredPhotos.length;
+    });
+  }, [filteredPhotos.length]);
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -158,7 +126,7 @@ const PhotoGallery: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedPhotoIndex, filteredPhotos.length]);
+  }, [selectedPhotoIndex, navigateLightbox]);
 
   const activeLightboxPhoto = selectedPhotoIndex !== null ? filteredPhotos[selectedPhotoIndex] : null;
 
@@ -184,8 +152,7 @@ const PhotoGallery: React.FC = () => {
             {[
               { id: 'all', label: 'All Photos' },
               { id: 'vip', label: 'Chilling' },
-              { id: 'roadtrip', label: 'Road Trips' },
-              { id: 'dadson', label: 'The Duo' }
+              { id: 'roadtrip', label: 'Road Trips' }
             ].map(tab => (
               <button
                 key={tab.id}
@@ -348,7 +315,7 @@ const PhotoGallery: React.FC = () => {
                     {photo.title}
                   </h4>
                   <p className="text-xs text-stone-600 font-serif italic mb-3 leading-relaxed">
-                    {photo.dadNote}
+                    {photo.note}
                   </p>
 
                   <div className="flex items-center justify-between pt-2 border-t border-stone-300/70">
@@ -428,7 +395,7 @@ const PhotoGallery: React.FC = () => {
                   />
                 </div>
 
-                {/* Details & Dad's Commentary */}
+                {/* Details & My Take on It */}
                 <div className="p-6 sm:p-8 text-left bg-gradient-to-b from-[#140b12] to-[#0a0710]">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold uppercase tracking-wider">
@@ -448,14 +415,14 @@ const PhotoGallery: React.FC = () => {
                     {activeLightboxPhoto.description}
                   </p>
 
-                  {/* Dad's Voice Note Box */}
+                  {/* My Note Box */}
                   <div className="p-4 sm:p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30 text-amber-200 text-sm font-medium mb-6 relative">
                     <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">
                       <Quote className="w-4 h-4" />
                       <span>Note from me:</span>
                     </div>
                     <p className="font-serif italic text-amber-100 text-sm sm:text-base">
-                      {activeLightboxPhoto.dadNote}
+                      {activeLightboxPhoto.note}
                     </p>
                   </div>
 

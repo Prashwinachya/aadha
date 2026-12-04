@@ -12,7 +12,7 @@ const NavigationHeader: React.FC<Props> = ({ activeTab, setActiveTab }) => {
     { id: 'hero', label: 'Main', icon: Crown },
     { id: 'memories', label: 'Memories', icon: Image },
     { id: 'story', label: 'Our Story', icon: BookOpen },
-    { id: 'letter', label: "Dad's Letter", icon: Mail },
+    { id: 'letter', label: 'Letter', icon: Mail },
     { id: 'cake', label: 'Cake', icon: Flame },
     { id: 'finale', label: 'Finale', icon: Sparkles },
   ];
@@ -38,7 +38,7 @@ const NavigationHeader: React.FC<Props> = ({ activeTab, setActiveTab }) => {
             👑
           </div>
           <span className="font-extrabold text-white text-xs sm:text-sm tracking-tight font-heading">
-            PRATHAM <span className="text-amber-400 font-cinzel">BIRTHDAY</span>
+            ABHISH <span className="text-amber-400 font-cinzel">BIRTHDAY</span>
           </span>
         </div>
 
@@ -64,10 +64,10 @@ const NavigationHeader: React.FC<Props> = ({ activeTab, setActiveTab }) => {
           })}
         </div>
 
-        {/* Son and Dad Tag */}
+        {/* Day Ones Tag */}
         <div className="pr-1 hidden sm:flex items-center">
           <span className="px-3 py-1 rounded-full bg-rose-950/60 border border-rose-500/30 text-rose-300 text-[11px] font-semibold">
-            Dad &amp; Son ❤️
+            Day Ones ❤️
           </span>
         </div>
       </nav>
