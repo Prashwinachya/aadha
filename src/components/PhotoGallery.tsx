@@ -19,44 +19,44 @@ const ABHISH_PHOTOS: PhotoData[] = [
   {
     id: 'photo-1',
     url: '/photos/IMG_0208.PNG',
-    title: 'The Sunglasses Look',
-    badge: 'Unbothered',
+    title: 'Suit, Shades & Confidence',
+    badge: 'Looking Sharp',
     category: 'vip',
-    description: 'Sitting at the table with shades on and a drink like you own the place. Peak Abhish behavior.',
-    note: '“I still don’t know why you had sunglasses on inside, but you somehow pulled it off.”',
+    description: 'A black suit, dark shades, and that unmistakable camera-ready pose. You make it look effortless.',
+    note: '“You look like you’re headed to a movie premiere. I’m just glad I got this photo of you.”',
     likes: 184,
     rotation: -1.5
   },
   {
     id: 'photo-2',
     url: '/photos/IMG_0867.jpg',
-    title: 'Pool Table Focus',
-    badge: 'Game Night',
-    category: 'vip',
-    description: 'Lining up the shot like there was serious money on the line.',
-    note: '“You still swear you let me win a few rounds back then. We both know what really happened.”',
+    title: 'Taking the Wheel',
+    badge: 'On the Road',
+    category: 'roadtrip',
+    description: 'You at the wheel, with the green roadside rolling past. Looks like the kind of drive where there’s nowhere to rush.',
+    note: '“I’ll ride shotgun next time. You handle the road, and I’ll handle the playlist.”',
     likes: 162,
     rotation: 1.8
   },
   {
     id: 'photo-3',
     url: '/photos/IMG_0889_Original.jpg',
-    title: 'That Foggy Road Trip',
-    badge: 'On the Road',
-    category: 'roadtrip',
-    description: 'Sunroof popped open, cold mist coming through, and our playlist playing way too loud.',
-    note: '“Honestly one of my favorite drives with you. We barely knew where we were going, but it didn’t even matter.”',
+    title: 'All Dressed Up, Side by Side',
+    badge: 'Day Ones',
+    category: 'duo',
+    description: 'Both of us dressed up and standing together. We clean up well, but underneath it all, we’re still us.',
+    note: '“We scrub up alright. My favorite part of this photo is simply having you beside me.”',
     likes: 219,
     rotation: -2.2
   },
   {
     id: 'photo-4',
     url: '/photos/IMG_0943.jpg',
-    title: 'Boot Chill',
-    badge: 'Pitstop',
-    category: 'roadtrip',
-    description: 'Just sitting on the back of the car, enjoying the breeze and doing absolutely nothing.',
-    note: '“White pants on a dusty road trip was a questionable choice, but you made it work.”',
+    title: 'Dinner, Mid-Call',
+    badge: 'Dinner Break',
+    category: 'vip',
+    description: 'Settled into a restaurant chair, phone to your ear, with dinner waiting on the table. Completely at ease.',
+    note: '“You can’t even get through dinner without answering a call. I’m saving you a bite anyway.”',
     likes: 195,
     rotation: 1.2
   }
@@ -152,7 +152,8 @@ const PhotoGallery: React.FC = () => {
             {[
               { id: 'all', label: 'All Photos' },
               { id: 'vip', label: 'Chilling' },
-              { id: 'roadtrip', label: 'Road Trips' }
+              { id: 'roadtrip', label: 'Road Trips' },
+              { id: 'duo', label: 'The Duo' }
             ].map(tab => (
               <button
                 key={tab.id}

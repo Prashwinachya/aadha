@@ -78,7 +78,7 @@ const HeroSection: React.FC = () => {
         <div className="relative rounded-3xl overflow-hidden border border-amber-400/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)] bg-slate-950">
           <img
             src="/photos/IMG_0208.PNG"
-            alt="Abhish in sunglasses, looking sharp"
+            alt="Abhish posing in a dark suit and sunglasses in a black-and-white portrait"
             loading="eager"
             decoding="async"
             className="w-full h-[450px] sm:h-[500px] object-cover object-top group-hover:scale-103 transition-transform duration-700 select-none will-change-transform"
@@ -90,7 +90,7 @@ const HeroSection: React.FC = () => {
           <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
             <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5 shadow-md">
               <Crown className="w-3.5 h-3.5 text-amber-400" />
-              <span>Always posing</span>
+              <span>Camera-ready</span>
             </span>
 
             <span className="px-3 py-1 rounded-full bg-rose-950/80 backdrop-blur-md border border-rose-400/40 text-rose-300 text-xs font-medium flex items-center gap-1 shadow-md">
@@ -102,10 +102,10 @@ const HeroSection: React.FC = () => {
           {/* Caption */}
           <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-left">
             <h3 className="text-xl sm:text-2xl font-bold text-white font-heading">
-              The Sunglasses Look
+              Suit, Shades &amp; Confidence
             </h3>
             <p className="text-slate-300 text-xs sm:text-sm mt-1 font-light leading-snug">
-              Black sunglasses inside a restaurant, because of course you would. Looking sharp as usual.
+              Black-and-white, dressed sharp, and wearing those shades like the camera was expected. You pull it off.
             </p>
           </div>
         </div>

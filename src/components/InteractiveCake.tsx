@@ -238,7 +238,7 @@ const InteractiveCake: React.FC = () => {
                   {[
                     { id: 1, title: '🚗 Road Trip Pass', desc: 'I drive the entire trip next time. You get shotgun and control the music.' },
                     { id: 2, title: '🛡️ Free Pass', desc: '24 hours completely free of me giving you unsolicited life advice.' },
-                    { id: 3, title: '🎱 Pool Hall Truce', desc: 'I will officially admit on record that you won that game.' }
+                    { id: 3, title: '🍽️ Dinner Is On Me', desc: 'You pick the place next time. I’ll get the bill, no arguments.' }
                   ].map((coupon) => (
                     <button
                       key={coupon.id}

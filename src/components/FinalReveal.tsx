@@ -7,23 +7,23 @@ import { sounds } from '../utils/audio';
 const FINALE_PHOTOS = [
   {
     url: '/photos/IMG_0208.PNG',
-    title: 'The Sunglasses Look',
-    subtitle: 'Shades on indoors, unbothered as always'
+    title: 'Suit, Shades & Confidence',
+    subtitle: 'Black-and-white, dressed sharp, camera-ready'
   },
   {
     url: '/photos/IMG_0867.jpg',
-    title: 'Pool Table Focus',
-    subtitle: 'That game face before every shot'
+    title: 'Taking the Wheel',
+    subtitle: 'You drive, I’ll take shotgun next time'
   },
   {
     url: '/photos/IMG_0889_Original.jpg',
-    title: 'That Foggy Road Trip',
-    subtitle: 'Windows down, nowhere we had to be'
+    title: 'All Dressed Up, Side by Side',
+    subtitle: 'Looking sharp, still just us'
   },
   {
     url: '/photos/IMG_0943.jpg',
-    title: 'Boot Chill',
-    subtitle: 'Just sitting there, talking about nothing'
+    title: 'Dinner, Mid-Call',
+    subtitle: 'Phone call in progress, dinner on standby'
   }
 ];
 

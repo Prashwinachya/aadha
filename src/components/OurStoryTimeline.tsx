@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Compass, ShieldCheck, Flame, Sparkles, BookOpen } from 'lucide-react';
+import { Heart, PhoneCall, Sparkles, BookOpen } from 'lucide-react';
 
 interface StoryChapter {
   id: string;
@@ -16,51 +16,41 @@ interface StoryChapter {
 const CHAPTERS: StoryChapter[] = [
   {
     id: 'ch-1',
-    phase: 'Chapter 1',
-    title: 'How We Became Brothers',
-    subtitle: 'From neighbors to family',
-    content: 'We started out as two kids on the same street, arguing over nothing and copying each other’s homework. Somewhere along the way you stopped being just a friend and turned into the brother I never actually had.',
-    quote: '“You never asked to be my brother, but you got stuck with it anyway.”',
-    icon: ShieldCheck,
+    phase: '1st Standard',
+    title: 'From Classmates to Best Friends',
+    subtitle: 'Friends since childhood',
+    content: 'Me and Abish have been friends since childhood—all the way back to 1st standard. We literally grew up side by side, and somewhere along the way, we stopped being just classmates and became best friends.',
+    quote: '“We literally grew up side by side.”',
+    icon: BookOpen,
     tagColor: 'from-amber-500/20 to-yellow-500/10 border-amber-500/30 text-amber-300'
   },
   {
     id: 'ch-2',
-    phase: 'Chapter 2',
-    title: 'Road Trips & Getting Lost',
-    subtitle: 'Windows down, zero direction',
-    content: 'Sunroof popped open, cold air hitting our faces, and whatever random playlist we had on repeat at full volume. Some of our best conversations happened on empty roads where neither of us cared where we were actually going.',
-    quote: '“Questionable navigation, but I’d do every one of those drives again.”',
-    icon: Compass,
+    phase: 'Growing Up',
+    title: 'We Became Family',
+    subtitle: 'Each other’s families became our own',
+    content: 'Growing up, visiting Abish’s house wasn’t a special occasion—it was just a regular part of life. Over the years, his parents became like my own parents, and my parents became like his. What we have isn’t just friendship; we’ve basically become family.',
+    quote: '“His parents became like my own parents, and my parents became like his.”',
+    icon: Heart,
     tagColor: 'from-rose-500/20 to-pink-500/10 border-rose-500/30 text-rose-300'
   },
   {
     id: 'ch-3',
-    phase: 'Chapter 3',
-    title: 'Late Nights & Big Dreams',
-    subtitle: 'Talking about what lies ahead',
-    content: 'Between the pool games and the roasts, we have spent a lot of late nights talking about our careers, our goals, and where we want to be in the next few years. Having a friend who actually listens and pushes you forward is something I never take for granted.',
-    quote: '“Always in your corner, whatever you decide to do.”',
-    icon: Flame,
+    phase: 'Even Today',
+    title: 'The First Call',
+    subtitle: 'We talk it out',
+    content: 'Whenever life gets heavy—whether there’s a worry on our minds, stress, or just a bad day—the first thing we do is call each other and talk it out.',
+    quote: '“The first thing we do is call each other and talk it out.”',
+    icon: PhoneCall,
     tagColor: 'from-amber-500/20 to-orange-500/10 border-amber-500/30 text-amber-300'
   },
   {
     id: 'ch-4',
-    phase: 'Chapter 4',
-    title: 'The Unspoken Code',
-    subtitle: 'One look across the room',
-    content: 'We are at the point where we do not even need words. One smirk across the room, one dumb inside joke that nobody else gets, and we are both laughing. That kind of friendship is rare.',
-    quote: '“Nobody else gets our humor, and that is probably for the best.”',
-    icon: Heart,
-    tagColor: 'from-rose-500/20 to-purple-500/10 border-rose-500/30 text-rose-300'
-  },
-  {
-    id: 'ch-5',
-    phase: 'Chapter 5',
-    title: 'Growing Up Together',
-    subtitle: 'Still the same two kids',
-    content: 'We have both changed a lot since we were kids, but you still laugh at the same dumb jokes and still pick up the phone when it matters. Watching you figure your life out and grow into who you are has been seriously cool to see.',
-    quote: '“Proud of you, always.”',
+    phase: 'Forever',
+    title: 'A Bond No One Can Replace',
+    subtitle: 'Always there for each other',
+    content: 'No matter what happens, we’ve always been there for each other whenever the other needed someone to lean on. We share a bond that’s rare—something genuine that nobody else could ever replace.',
+    quote: '“I’m truly grateful to have you in my life, my friend. Happy Birthday, Abish.”',
     icon: Sparkles,
     tagColor: 'from-amber-500/20 to-yellow-500/10 border-amber-500/30 text-amber-300'
   }
@@ -73,13 +63,13 @@ const OurStoryTimeline: React.FC = () => {
       <div className="text-center mb-14">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/60 border border-rose-500/30 text-rose-300 text-xs font-medium tracking-wide mb-3">
           <BookOpen className="w-3.5 h-3.5 text-rose-400" />
-          <span>The Backstory</span>
+          <span>Our Story</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-heading">
-          OUR STORY &amp; <span className="text-gradient-cinematic font-cinzel">BOND</span>
+          FROM 1ST STANDARD <span className="text-gradient-cinematic font-cinzel">TO FOREVER</span>
         </h2>
         <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto font-light leading-relaxed">
-          How a couple of kids from the same street turned into brothers for life.
+          The story of how classmates became best friends, and then family.
         </p>
       </div>
 
